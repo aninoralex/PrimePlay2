@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PrimePlay | PS5 Rent Chisinau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Exo+2:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0f;
+            --panel: #16161a;
+            --ps-blue: #0072ce;
+            --neon: #00f2ff;
+        }
+
+        /* Общие настройки */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0d0d0f 100%);
+            z-index: -1;
+        }
+
+        /* --- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА --- */
+        .lang-switch {
+            position: fixed;
+            top: 15px; left: 15px;
+            z-index: 1001;
+            background: rgba(22, 22, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--ps-blue);
+            padding: 4px;
+            border-radius: 10px;
+            display: flex;
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            cursor: pointer;
+            font-family: 'Syncopate';
+            font-size: 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: transparent;
+            color: white;
+            border: none;
+        }
+        .lang-btn.active { background: var(--ps-blue); box-shadow: 0 0 10px var(--ps-blue); }
+
+        /* --- МОБИЛЬНОЕ МЕНЮ --- */
+        .menu-btn {
+            position: fixed;
+            top: 15px; right: 15px; z-index: 1001;
+            cursor: pointer; background: var(--ps-blue);
+            width: 50px; height: 50px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 114, 206, 0.4);
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0; right: -100%; width: 100%; max-width: 320px;
+            height: 100vh; background: rgba(13, 13, 15, 0.98);
+            backdrop-filter: blur(20px); z-index: 1000;
+            padding: 80px 30px; transition: 0.4s cubic-bezier(0.8, 0, 0.2, 1);
+            border-left: 2px solid var(--ps-blue);
+        }
+        .side-menu.active { right: 0; }
+        .side-menu a {
+            display: block; color: #fff; text-decoration: none;
+            font-family: 'Syncopate'; font-size: 13px; margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* --- ГЕРОЙ ЭКРАН --- */
+        header {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 15px;
+        }
+
+        h1 {
+            font-family: 'Syncopate'; font-size: clamp(2rem, 12vw, 5rem);
+            margin: 0; text-transform: uppercase; line-height: 1.1;
+            background: linear-gradient(to right, #fff 20%, var(--ps-blue) 40%, var(--neon) 60%, #fff 80%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .btn-main {
+            margin-top: 30px; padding: 20px 40px; font-family: 'Syncopate';
+            font-size: 11px; color: white; text-decoration: none;
+            border: 2px solid var(--ps-blue); transition: 0.3s;
+            display: inline-block; width: auto;
+        }
+        
+        /* --- ТАРИФЫ (АДАПТИВНОСТЬ) --- */
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; padding: 60px 20px;
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--panel);
+            padding: 30px; border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative; transition: 0.3s;
+        }
+        .card:hover { border-color: var(--neon); }
+
+        .price { font-size: 32px; font-weight: 900; margin: 15px 0; display: block; }
+        .card ul { list-style: none; padding: 0; margin: 20px 0; font-size: 14px; text-align: left; }
+        .card li { margin-bottom: 10px; display: flex; align-items: flex-start; }
+        .card li i { color: var(--ps-blue); margin-right: 12px; margin-top: 4px; }
+
+        /* --- ИНФОРМАЦИЯ --- */
+        .section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .section h2 { font-family: 'Syncopate'; font-size: 18px; margin-bottom: 30px; color: var(--ps-blue); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .info-box { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 10px; }
+        .info-box h4 { font-family: 'Syncopate'; font-size: 12px; color: var(--neon); margin-top: 0; }
+        .info-box p { line-height: 1.6; opacity: 0.7; font-size: 14px; margin-bottom: 0; }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; backdrop-filter: blur(8px); }
+        footer { text-align: center; padding: 40px; font-family: 'Syncopate'; font-size: 9px; opacity: 0.3; }
+
+        /* МОБИЛЬНЫЕ ПРАВКИ */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .btn-main { width: 80%; padding: 18px 0; text-align: center; }
+            .side-menu { max-width: 80%; }
+            .pricing { padding: 40px 15px; }
+            .card { padding: 25px; }
+            .section { padding: 40px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="side-menu" id="sideMenu">
+        <h2 id="menu-title" style="font-family: 'Syncopate'; color: var(--ps-blue); font-size: 16px;">NAVIGATION</h2>
+        <a href="#tariffs" onclick="toggleMenu()" id="nav-1">TARIFFS</a>
+        <a href="#games" onclick="toggleMenu()" id="nav-2">GAMES</a>
+        <a href="#rules" onclick="toggleMenu()" id="nav-3">RULES</a>
+        <a href="https://t.me/PrimePlayRent" target="_blank" style="color: var(--neon); margin-top: 20px; display: block;">TELEGRAM</a>
+    </nav>
+
+    <header>
+        <div id="hero-tag" style="letter-spacing: 5px; color: var(--ps-blue); margin-bottom: 10px; font-size: 10px; font-weight: 900;">CHISINAU NEXT-GEN</div>
+        <h1>PRIME PLAY</h1>
+        <p id="hero-desc" style="max-width: 450px; opacity: 0.6; margin-top: 15px; font-size: 14px;">The easiest way to rent PS5 in Chisinau. 24/7 service.</p>
+        <a href="#tariffs" id="hero-btn" class="btn-main">GET STARTED</a>
+    </header>
+
+    <section class="pricing" id="tariffs">
+        <div class="card">
+            <h3 id="t1-name">BASIC</h3>
+            <span class="price">200 <small style="font-size: 12px;">MDL/DAY</small></span>
+            <ul id="t1-list">
+                <li><i class="fas fa-check"></i> PS5 Disc Edition + 2 Controllers</li>
+                <li><i class="fas fa-check"></i> FC 25, MK1, UFC 5</li>
+            </ul>
+            <a href="https://t.me/PrimePlayRent" target="_blank" id="t1-btn" class="btn-main" style="display:block; text-align:center; padding: 15px;">RENT NOW</a>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--ps-blue);">
+            <h3 id="t2-name">ULTIMATE</h3>
+            <span class="price">350 <small style="font-size: 12px;">MDL/DAY</small></span>
+            <ul id="t2-list">
+                <li><i class="fas fa-star"></i> Everything in Basic</li>
+                <li><i class="fas fa-star"></i> 400+ Games (Deluxe)</li>
+                <li><i class="fas fa-star"></i> Pulse 3D Audio</li>
+            </ul>
+            <a href="https://t.me/PrimePlayRent" target="_blank" id="t2-btn" class="btn-main" style="display:block; text-align:center; padding: 15px; background: var(--ps-blue);">RENT NOW</a>
+        </div>
+    </section>
+
+    <section class="section" id="games">
+        <h2 id="games-title">GAMES</h2>
+        <div class="info-grid">
+            <div class="info-box"><h4 id="g-cat-1">COMPETITIVE</h4><p id="g-desc-1">FC 25, UFC 5, MK1, Tekken 8.</p></div>
+            <div class="info-box"><h4 id="g-cat-2">DUO</h4><p id="g-desc-2">It Takes Two, Sackboy, Rayman.</p></div>
+        </div>
+    </section>
+
+    <section class="section" id="rules">
+        <h2 id="rules-title">INFO</h2>
+        <div class="info-grid">
+            <div class="info-box"><h4 id="r-cat-1">DELIVERY</h4><p id="r-desc-1">Fast delivery across Chisinau.</p></div>
+            <div class="info-box"><h4 id="r-cat-3">ID</h4><p id="r-desc-3">ID card required for contract.</p></div>
+        </div>
+    </section>
+
+    <footer id="footer-text">PRIMEPLAY 2026</footer>
+
+    <script>
+        const translations = {
+            en: {
+                "menu-title": "NAVIGATION", "nav-1": "TARIFFS", "nav-2": "GAMES", "nav-3": "RULES",
+                "hero-tag": "CHISINAU NEXT-GEN", "hero-desc": "The easiest way to rent PS5 in Chisinau. 24/7 service.", "hero-btn": "GET STARTED",
+                "t1-name": "BASIC", "t1-btn": "RENT NOW", "t2-name": "ULTIMATE", "t2-btn": "RENT NOW",
+                "games-title": "GAMES", "g-cat-1": "COMPETITIVE", "g-desc-1": "FC 25, UFC 5, MK1, Tekken 8.",
+                "g-cat-2": "DUO", "g-desc-2": "It Takes Two, Sackboy, Rayman.",
+                "rules-title": "INFO", "r-cat-1": "DELIVERY", "r-desc-1": "Fast delivery across Chisinau.",
+                "r-cat-3": "ID", "r-desc-3": "ID card required for contract.",
+                "footer-text": "PRIMEPLAY 2026",
+                "t1-list": `<li><i class="fas fa-check"></i> PS5 Disc Edition + 2 Controllers</li><li><i class="fas fa-check"></i> FC 25, MK1, UFC 5</li>`,
+                "t2-list": `<li><i class="fas fa-star"></i> Everything in Basic</li><li><i class="fas fa-star"></i> 400+ Games (Deluxe)</li><li><i class="fas fa-star"></i> Pulse 3D Audio</li>`
+            },
+            ru: {
+                "menu-title": "НАВИГАЦИЯ", "nav-1": "ТАРИФЫ", "nav-2": "ИГРЫ", "nav-3": "УСЛОВИЯ",
+                "hero-tag": "КИШИНЕВ NEXT-GEN", "hero-desc": "Простой способ арендовать PS5 в Кишиневе. 24/7.", "hero-btn": "НАЧАТЬ",
+                "t1-name": "БАЗОВЫЙ", "t1-btn": "ЗАКАЗАТЬ", "t2-name": "УЛЬТИМЕЙТ", "t2-btn": "ЗАКАЗАТЬ",
+                "games-title": "ИГРЫ", "g-cat-1": "СОРЕВНОВАНИЯ", "g-desc-1": "FC 25, UFC 5, MK1, Tekken 8.",
+                "g-cat-2": "НА ДВОИХ", "g-desc-2": "It Takes Two, Sackboy, Rayman.",
+                "rules-title": "ИНФО", "r-cat-1": "ДОСТАВКА", "r-desc-1": "Быстрая доставка по Кишиневу.",
+                "r-cat-3": "ДОКУМЕНТЫ", "r-desc-3": "Для договора нужен булетин.",
+                "footer-text": "PRIMEPLAY 2026",
+                "t1-list": `<li><i class="fas fa-check"></i> PS5 + 2 геймпада</li><li><i class="fas fa-check"></i> FC 25, MK1, UFC 5</li>`,
+                "t2-list": `<li><i class="fas fa-star"></i> Всё из Базового</li><li><i class="fas fa-star"></i> 400+ игр (Deluxe)</li><li><i class="fas fa-star"></i> Pulse 3D звук</li>`
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`button[onclick="setLang('${lang}')"]`).classList.add('active');
+            for (let key in translations[lang]) {
+                const el = document.getElementById(key);
+                if (el) el.innerHTML = translations[lang][key];
+            }
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            const overlay = document.getElementById('overlay');
+            menu.classList.toggle('active');
+            overlay.style.display = menu.classList.contains('active') ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
